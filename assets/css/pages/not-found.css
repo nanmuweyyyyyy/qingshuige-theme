@@ -6,19 +6,25 @@
 .page-not-found__code {
   margin: 0;
   color: var(--qsg-blue-700);
-  font-size: clamp(5rem, 16vw, 9rem);
+  font-family: var(--qsg-font-sans);
+  font-size: clamp(4.5rem, 14vw, 7.5rem);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
 }
 
 .page-not-found h1 {
   margin: var(--qsg-space-3) 0 var(--qsg-space-2);
-  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-family: var(--qsg-font-sans);
+  font-size: clamp(1.35rem, 3.8vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
 
 .page-not-found__message {
   margin: 0;
   color: var(--qsg-muted);
+  font-size: 0.95rem;
 }
 
 .page-not-found__actions {
@@ -31,19 +37,29 @@
 }
 
 .page-not-found__home {
-  padding: 0.65rem 1.4rem;
+  padding: 0.6rem 1.45rem;
   border-radius: var(--qsg-radius-sm);
-  color: var(--qsg-paper);
+  color: var(--qsg-surface);
   background: var(--qsg-blue-700);
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
   text-decoration: none;
-  transition: background var(--qsg-transition-fast);
+  transition: background-color var(--qsg-transition-fast);
 }
 
-.page-not-found__home:hover {
+.page-not-found__home:hover,
+.page-not-found__home:focus-visible {
   background: var(--qsg-blue-800);
 }
 
 .page-not-found__browse {
+  color: var(--qsg-blue-700);
+  font-size: 0.92rem;
+  text-underline-offset: 0.24em;
+  transition: color var(--qsg-transition-fast);
+}
+
+.page-not-found__browse:hover,
+.page-not-found__browse:focus-visible {
   color: var(--qsg-blue-800);
-  text-underline-offset: 0.2em;
 }

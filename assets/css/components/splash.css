@@ -5,10 +5,10 @@
   display: grid;
   place-items: center;
   padding: 2rem;
-  background: var(--qsg-paper-warm);
+  background: var(--qsg-paper);
   opacity: 1;
   visibility: visible;
-  transition: opacity 500ms ease, visibility 500ms ease;
+  transition: opacity 520ms ease, visibility 520ms ease;
 }
 
 html[data-qsg-splash="seen"] .home-splash {
@@ -24,7 +24,7 @@ html[data-qsg-splash="seen"] .home-splash {
 .home-splash__content {
   max-width: min(90vw, 40rem);
   text-align: center;
-  font-family: KaiTi, STKaiti, "KaiTi_GB2312", "楷体", serif;
+  font-family: var(--qsg-font-kai);
 }
 
 .home-splash__quote,
@@ -33,12 +33,12 @@ html[data-qsg-splash="seen"] .home-splash {
   color: transparent;
   background-image: linear-gradient(
     100deg,
-    #9a9a96 0%,
-    #8d8d89 32%,
-    #111111 46%,
-    #111111 54%,
-    #8d8d89 68%,
-    #9a9a96 100%
+    #9c9a93 0%,
+    #8c8a83 32%,
+    #1e2329 46%,
+    #1e2329 54%,
+    #8c8a83 68%,
+    #9c9a93 100%
   );
   background-size: 280% 100%;
   background-position: 100% 0;
@@ -48,16 +48,16 @@ html[data-qsg-splash="seen"] .home-splash {
 }
 
 .home-splash__quote {
-  font-size: 20px;
-  line-height: 1.65;
-  letter-spacing: 0.08em;
+  font-size: clamp(1.25rem, 2.5vw, 1.5rem);
+  line-height: 1.75;
+  letter-spacing: 0.12em;
 }
 
 .home-splash__source {
-  margin-top: 1rem;
-  font-size: 18px;
-  line-height: 1.6;
-  letter-spacing: 0.04em;
+  margin-top: 1.15rem;
+  font-size: clamp(0.98rem, 1.8vw, 1.12rem);
+  line-height: 1.65;
+  letter-spacing: 0.06em;
   animation-delay: 120ms;
 }
 
@@ -73,7 +73,7 @@ html[data-qsg-splash="seen"] .home-splash {
 
   .home-splash__quote,
   .home-splash__source {
-    color: #111111;
+    color: var(--qsg-ink);
     background: none;
     animation: none;
   }

@@ -3,44 +3,37 @@
 }
 
 .home-recent__header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2.25rem;
+  padding-block: 0.95rem;
+  border-top: 2px solid var(--qsg-ink);
+  border-bottom: 1px solid var(--qsg-border);
 }
 
 .home-recent__title {
-  position: relative;
   display: inline-block;
   margin: 0;
-  padding-bottom: 0.55rem;
-  font-size: clamp(1.45rem, 2vw, 1.9rem);
-  line-height: 1.3;
+  color: var(--qsg-ink);
+  font-family: var(--qsg-font-sans);
+  font-size: clamp(1.25rem, 1.8vw, 1.5rem);
   font-weight: 700;
-  letter-spacing: 0.035em;
-}
-
-.home-recent__title::after {
-  content: "";
-  position: absolute;
-  inset-inline-start: 0;
-  inset-block-end: 0;
-  width: 2.6rem;
-  height: 2px;
-  border-radius: 999px;
-  background: var(--qsg-blue-700);
+  line-height: 1.35;
+  letter-spacing: 0.08em;
 }
 
 .home-post-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
 }
 
 .home-recent__empty {
   color: var(--qsg-muted);
 }
 
-@media (max-width: 68.75rem) {
+@media (max-width: 64rem) {
   .home-post-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
   }
 }
 
@@ -51,65 +44,108 @@
   }
 
   .home-recent__header {
-    margin-bottom: 1.15rem;
+    margin-bottom: 1.5rem;
+    padding-block: 0.8rem;
   }
 }
 
 .home-post-card {
   min-width: 0;
-  min-height: 9rem;
-  padding: 8px;
   border: 1px solid var(--qsg-border);
   border-radius: var(--qsg-radius-lg);
-  background: var(--qsg-paper);
+  background: var(--qsg-surface);
   box-shadow: var(--qsg-shadow-card);
-  transition: border-color var(--qsg-transition-normal), box-shadow var(--qsg-transition-normal);
+  transition:
+    border-color var(--qsg-transition-normal),
+    box-shadow var(--qsg-transition-normal),
+    transform var(--qsg-transition-normal);
 }
 
 .home-post-card:hover {
-  border-color: #c8d8e5;
-  box-shadow: 0 1px 0 rgba(34, 61, 84, 0.06), 0 9px 18px rgba(34, 61, 84, 0.13);
+  border-color: var(--qsg-border-strong);
+  box-shadow: var(--qsg-shadow-card-hover);
+  transform: translateY(-2px);
 }
 
 .home-post-card__hitarea {
   height: 100%;
-  min-height: calc(9rem - 16px);
+  min-height: 11rem;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding: 1rem;
-  border-radius: calc(var(--qsg-radius-lg) - 0.35rem);
+  padding: 1.55rem 1.6rem;
+  border-radius: var(--qsg-radius-lg);
   color: inherit;
   text-decoration: none;
-  transition: background-color var(--qsg-transition-normal), transform var(--qsg-transition-normal);
-}
-
-.home-post-card__hitarea:hover,
-.home-post-card__hitarea:focus-visible {
-  background: #f7fafc;
-  transform: translateY(-2px);
 }
 
 .home-post-card__title {
+  display: -webkit-box;
   overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
   margin: 0;
-  font-size: 1.08rem;
+  color: var(--qsg-ink);
+  font-family: var(--qsg-font-sans);
+  font-size: 1.12rem;
   font-weight: 650;
-  line-height: 1.45;
+  line-height: 1.46;
   letter-spacing: 0.01em;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  transition: color var(--qsg-transition-fast);
+}
+
+.home-post-card__hitarea:hover .home-post-card__title,
+.home-post-card__hitarea:focus-visible .home-post-card__title {
+  color: var(--qsg-blue-700);
 }
 
 .home-post-card__summary {
   display: -webkit-box;
   overflow: hidden;
-  max-height: 5.25em;
+  max-height: 5.4em;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
   margin: 0.85rem 0 0;
-  font-size: 0.79rem;
-  line-height: 1.75;
+  font-family: var(--qsg-font-sans);
+  font-size: 0.875rem;
+  line-height: 1.8;
   color: var(--qsg-muted);
-  opacity: 0.76;
+}
+
+/* Keep rendered KaTeX display formulas compact inside card excerpts */
+.home-post-card__summary .katex-display {
+  display: inline;
+  margin: 0;
+  text-align: left;
+}
+
+.home-post-card__summary .katex-display > .katex {
+  display: inline;
+  text-align: left;
+  font-size: 0.92em;
+}
+
+.home-post-card__summary .katex-display > .katex > .katex-html {
+  display: inline;
+}
+
+@media (max-width: 43.75rem) {
+  .home-post-card__hitarea {
+    min-height: auto;
+    padding: 1.25rem 1.35rem;
+  }
+
+  .home-post-card__title {
+    font-size: 1.06rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-post-card {
+    transition: none;
+  }
+
+  .home-post-card:hover {
+    transform: none;
+  }
 }

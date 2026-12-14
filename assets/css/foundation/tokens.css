@@ -1,29 +1,55 @@
 :root {
-  --qsg-page-width: 76rem;
-  --qsg-reading-width: 48rem;
+  /* Layout */
+  --qsg-page-width: 74rem;
+  --qsg-reading-width: 44rem;
 
+  /* Spacing scale */
   --qsg-space-1: 0.5rem;
   --qsg-space-2: 1rem;
   --qsg-space-3: 1.5rem;
   --qsg-space-4: 2rem;
-  --qsg-space-5: 3rem;
-  --qsg-space-6: 4.5rem;
+  --qsg-space-5: 3.25rem;
+  --qsg-space-6: 5rem;
 
-  --qsg-blue-700: #477aa4;
-  --qsg-blue-800: #35678f;
-  --qsg-blue-100: #edf4fa;
-  --qsg-ink: #17212b;
-  --qsg-muted: #6f7d89;
-  --qsg-border: #d9e1e8;
-  --qsg-paper: #ffffff;
-  --qsg-paper-warm: #fdfcf9;
+  /* Typography: 各设备系统默认字体 */
+  --qsg-font-sans: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --qsg-font-kai:
+    "Kaiti SC",
+    KaiTi,
+    STKaiti,
+    "KaiTi_GB2312",
+    "楷体",
+    serif;
+  --qsg-font-mono: ui-monospace, monospace;
 
-  --qsg-radius-sm: 0.6rem;
-  --qsg-radius-md: 0.9rem;
-  --qsg-radius-lg: 1.15rem;
+  /* Palette: 哑光刊纸 · 深墨 · 清水黛青 */
+  --qsg-paper: #faf9f6;
+  --qsg-surface: #ffffff;
+  --qsg-paper-warm: #f3f2ed;
+  --qsg-paper-code: #f4f3ee;
 
-  --qsg-shadow-card: 0 1px 0 rgba(34, 61, 84, 0.05), 0 7px 14px rgba(34, 61, 84, 0.10);
-  --qsg-shadow-menu: 0 12px 28px rgba(18, 48, 72, 0.15);
-  --qsg-transition-fast: 160ms ease;
-  --qsg-transition-normal: 260ms ease;
+  --qsg-ink: #16191d;
+  --qsg-ink-soft: #3c434d;
+  --qsg-muted: #68707a;
+
+  --qsg-blue-700: #2b5876;
+  --qsg-blue-800: #1e4159;
+  --qsg-blue-100: #edf3f7;
+
+  --qsg-border: #e4e2db;
+  --qsg-border-strong: #c8c4b8;
+
+  /* Radii: 利落克制的杂志几何 */
+  --qsg-radius-sm: 0.25rem;
+  --qsg-radius-md: 0.35rem;
+  --qsg-radius-lg: 0.4rem;
+
+  /* Shadows: 极轻扁平层次 */
+  --qsg-shadow-card: 0 1px 2px rgba(22, 25, 29, 0.03);
+  --qsg-shadow-card-hover: 0 8px 24px rgba(22, 25, 29, 0.07);
+  --qsg-shadow-menu: 0 10px 28px rgba(22, 25, 29, 0.1), 0 1px 3px rgba(22, 25, 29, 0.05);
+
+  /* Motion */
+  --qsg-transition-fast: 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  --qsg-transition-normal: 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
